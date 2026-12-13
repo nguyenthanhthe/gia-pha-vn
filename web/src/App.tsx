@@ -4,8 +4,14 @@ import { FamilyData, Member } from './types';
 import { computeKinship } from './kinship';
 
 const data = pilotData as FamilyData;
+const CLAN_PIN = import.meta.env.VITE_CLAN_PIN || '1910';
 
 export function App() {
+  const [unlocked, setUnlocked] = useState<boolean>(
+    () => sessionStorage.getItem('gia_pha_unlocked') === '1'
+  );
+  const [pinInput, setPinInput] = useState('');
+  const [pinError, setPinError] = useState(false);
   const [tab, setTab] = useState<'tree' | 'ngaygio' | 'map' | 'xungho'>('tree');
   const [privacyMode, setPrivacyMode] = useState<'family' | 'public'>(
     import.meta.env.MODE === 'public' ? 'public' : 'family'
@@ -37,6 +43,39 @@ export function App() {
 
   const displayName = (m: Member) =>
     privacyMode === 'public' && m.isLiving ? 'Thành viên (Ẩn danh)' : m.name;
+
+  const handleUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pinInput.trim() === CLAN_PIN) {
+      sessionStorage.setItem('gia_pha_unlocked', '1');
+      setUnlocked(true);
+      setPinError(false);
+    } else {
+      setPinError(true);
+    }
+  };
+
+  if (!unlocked) {
+    return (
+      <div className="pin-gate">
+        <form className="pin-card" onSubmit={handleUnlock}>
+          <h1>{data.meta.clanName}</h1>
+          <p className="subtitle">{data.meta.branchName} • {data.meta.origin}</p>
+          <p className="pin-hint">Nhập mã PIN dòng họ để xem gia phả (mặc định thí điểm: 1910)</p>
+          <input
+            type="password"
+            inputMode="numeric"
+            placeholder="Nhập mã PIN..."
+            value={pinInput}
+            onChange={(e) => setPinInput(e.target.value)}
+            autoFocus
+          />
+          {pinError && <p className="pin-error">Mã PIN chưa đúng, vui lòng thử lại.</p>}
+          <button type="submit" className="btn active pin-submit">Mở Gia Phả</button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="app">
