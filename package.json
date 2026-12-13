@@ -1,0 +1,16 @@
+{
+  "name": "gia-pha-vn",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chuyển đổi số Gia Phả Việt Nam — Local-first, privacy-preserving Vietnamese genealogy system",
+  "scripts": {
+    "validate": "node scripts/validate.mjs data/pilot/family.json",
+    "export:gedcom": "node scripts/gedcom-export.mjs data/pilot/family.json dist/family.ged",
+    "export:tuvi": "node scripts/export-to-tuvi.mjs",
+    "print:tree": "node scripts/print-tree.mjs data/pilot/family.json dist/gia-pha-print.html",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "build:public": "npm --prefix web run build:public"
+  }
+}

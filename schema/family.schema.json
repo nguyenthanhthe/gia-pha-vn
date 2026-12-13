@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gia Phả Việt Nam Schema",
+  "type": "object",
+  "required": ["meta", "members"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["clanName", "origin", "updatedAt"],
+      "properties": {
+        "clanName": { "type": "string" },
+        "branchName": { "type": "string" },
+        "origin": { "type": "string" },
+        "ancestralHall": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": "string" },
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "gender", "generation", "isLiving", "approvalStatus"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "otherNames": {
+            "type": "object",
+            "properties": {
+              "tu": { "type": "string" },
+              "huy": { "type": "string" },
+              "thuyHieu": { "type": "string" }
+            }
+          },
+          "gender": { "enum": ["male", "female", "unknown"] },
+          "generation": { "type": "integer", "minimum": 1 },
+          "branch": { "type": "string" },
+          "birthOrder": { "type": "integer", "minimum": 1 },
+          "isLiving": { "type": "boolean" },
+          "birthDate": {
+            "type": "object",
+            "properties": {
+              "solar": { "type": "string" },
+              "lunar": { "type": "string" },
+              "time": { "type": "string" }
+            }
+          },
+          "deathDate": {
+            "type": "object",
+            "properties": {
+              "solar": { "type": "string" },
+              "lunar": { "type": "string" }
+            }
+          },
+          "birthPlace": { "type": "string" },
+          "burialPlace": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "lat": { "type": "number" },
+              "lng": { "type": "number" }
+            }
+          },
+          "parentIds": { "type": "array", "items": { "type": "string" } },
+          "spouses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "role"],
+              "properties": {
+                "id": { "type": "string" },
+                "role": { "enum": ["chinh_that", "ke_that", "phu_quan", "other"] }
+              }
+            }
+          },
+          "biography": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "page"],
+              "properties": {
+                "title": { "type": "string" },
+                "page": { "type": "string" },
+                "imagePath": { "type": "string" },
+                "excerpt": { "type": "string" }
+              }
+            }
+          },
+          "approvalStatus": { "enum": ["draft", "reviewed", "approved"] },
+          "audit": {
+            "type": "object",
+            "properties": {
+              "draftedBy": { "type": "string" },
+              "approvedBy": { "type": "string" },
+              "approvedAt": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "clanName": "Họ Nguyễn (Thí điểm)",
+    "branchName": "Chi Giáp",
+    "origin": "Thái Bình (nay thuộc Hưng Yên)",
+    "ancestralHall": {
+      "name": "Nhà thờ Họ Nguyễn - Chi Giáp",
+      "address": "Xã Thụy Liên, Thái Thụy, Thái Bình",
+      "lat": 20.5412,
+      "lng": 106.5621
+    },
+    "updatedAt": "2026-12-13"
+  },
+  "members": [
+    {
+      "id": "gen1-01",
+      "name": "Nguyễn Văn Khởi",
+      "otherNames": { "huy": "Phúc Khởi", "thuyHieu": "Thuần Hậu Phủ Quân" },
+      "gender": "male",
+      "generation": 1,
+      "branch": "Chi Giáp",
+      "birthOrder": 1,
+      "isLiving": false,
+      "birthDate": { "solar": "1910-03-12", "lunar": "02/02 Canh Tuất" },
+      "deathDate": { "solar": "1982-11-05", "lunar": "20/09 Nhâm Tuất" },
+      "birthPlace": "Thái Bình",
+      "burialPlace": { "name": "Nghĩa trang Đồng Mả", "lat": 20.5435, "lng": 106.5648 },
+      "parentIds": [],
+      "spouses": [{ "id": "gen1-02", "role": "chinh_that" }],
+      "biography": "Thủy tổ chi Giáp, người có công lập từ đường đầu tiên của chi.",
+      "sources": [
+        { "title": "Gia phả Họ Nguyễn (bản chép tay 1995)", "page": "Trang 3" }
+      ],
+      "approvalStatus": "approved",
+      "audit": { "draftedBy": "Nguyễn Thanh Thế", "approvedBy": "Trưởng tộc Nguyễn Văn Minh", "approvedAt": "2026-12-13" }
+    },
+    {
+      "id": "gen1-02",
+      "name": "Trần Thị Tâm",
+      "otherNames": { "thuyHieu": "Từ Hòa Nhụ Nhân" },
+      "gender": "female",
+      "generation": 1,
+      "branch": "Chi Giáp",
+      "isLiving": false,
+      "birthDate": { "lunar": "15/08 Nhâm Tý" },
+      "deathDate": { "lunar": "12/04 Quý Hợi" },
+      "birthPlace": "Thái Bình",
+      "parentIds": [],
+      "spouses": [{ "id": "gen1-01", "role": "phu_quan" }],
+      "biography": "Chính thất của cụ Nguyễn Văn Khởi.",
+      "sources": [
+        { "title": "Gia phả Họ Nguyễn (bản chép tay 1995)", "page": "Trang 3" }
+      ],
+      "approvalStatus": "approved",
+      "audit": { "draftedBy": "Nguyễn Thanh Thế", "approvedBy": "Trưởng tộc Nguyễn Văn Minh", "approvedAt": "2026-12-13" }
+    },
+    {
+      "id": "gen2-01",
+      "name": "Nguyễn Văn Minh",
+      "gender": "male",
+      "generation": 2,
+      "branch": "Chi Giáp",
+      "birthOrder": 1,
+      "isLiving": true,
+      "birthDate": { "solar": "1945-05-10" },
+      "birthPlace": "Thái Bình",
+      "parentIds": ["gen1-01", "gen1-02"],
+      "spouses": [],
+      "biography": "Trưởng tộc hiện tại, người lưu giữ bản gia phả gốc.",
+      "sources": [
+        { "title": "Gia phả Họ Nguyễn (bản chép tay 1995)", "page": "Trang 7" }
+      ],
+      "approvalStatus": "approved",
+      "audit": { "draftedBy": "Nguyễn Thanh Thế", "approvedBy": "Trưởng tộc Nguyễn Văn Minh", "approvedAt": "2026-12-13" }
+    },
+    {
+      "id": "gen2-02",
+      "name": "Nguyễn Văn Hùng",
+      "gender": "male",
+      "generation": 2,
+      "branch": "Chi Giáp",
+      "birthOrder": 2,
+      "isLiving": false,
+      "birthDate": { "solar": "1948-09-20" },
+      "deathDate": { "solar": "2018-02-14", "lunar": "29/12 Đinh Dậu" },
+      "birthPlace": "Thái Bình",
+      "burialPlace": { "name": "Nghĩa trang Đồng Mả", "lat": 20.5439, "lng": 106.5651 },
+      "parentIds": ["gen1-01", "gen1-02"],
+      "spouses": [],
+      "biography": "Con thứ hai của cụ Khởi.",
+      "sources": [
+        { "title": "Gia phả Họ Nguyễn (bản chép tay 1995)", "page": "Trang 8" }
+      ],
+      "approvalStatus": "approved",
+      "audit": { "draftedBy": "Nguyễn Thanh Thế", "approvedBy": "Trưởng tộc Nguyễn Văn Minh", "approvedAt": "2026-12-13" }
+    },
+    {
+      "id": "gen3-01",
+      "name": "Nguyễn Thanh Thế",
+      "gender": "male",
+      "generation": 3,
+      "branch": "Chi Giáp",
+      "birthOrder": 1,
+      "isLiving": true,
+      "birthDate": { "solar": "2006-08-31", "lunar": "08/08 Bính Tuất", "time": "01:45" },
+      "birthPlace": "Bệnh viện Phụ sản TP. Thái Bình",
+      "parentIds": ["gen2-01"],
+      "spouses": [],
+      "biography": "Người khởi xướng dự án chuyển đổi số gia phả.",
+      "sources": [],
+      "approvalStatus": "draft",
+      "audit": { "draftedBy": "Nguyễn Thanh Thế" }
+    }
+  ]
+}
